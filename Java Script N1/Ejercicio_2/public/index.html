@@ -1,0 +1,53 @@
+<!-- public/index.html -->
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Inventario Deportivo Pro</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="background-grid"></div>
+    <div class="container">
+        <div class="badge">// EQUIPMENT_DATABASE_SYSTEM</div>
+        <header>
+            <h1 class="main-title">Inventario</h1>
+            <h1 class="gradient-title">Deportivo</h1>
+        </header>
+
+        <div class="stats">
+            <div class="stat-item"><span id="itemCount">0</span><small>ITEMS</small></div>
+            <div class="stat-item"><span id="totalVal">$0</span><small>VALOR_TOTAL</small></div>
+            <div class="stat-item"><span class="rt-text" id="status">IDLE</span><small>SISTEMA</small></div>
+        </div>
+
+        <form id="inventoryForm" class="tech-card">
+            <div class="input-grid">
+                <!-- Los atributos 'name' deben coincidir con el JS -->
+                <input type="text" name="producto" placeholder="PRODUCTO" required>
+                <select name="deporte" required>
+                    <option value="" disabled selected>DEPORTE</option>
+                    <option value="FUTBOL">FÚTBOL</option>
+                    <option value="TENIS">TENIS</option>
+                    <option value="FITNESS">FITNESS</option>
+                </select>
+                <input type="text" name="marca" placeholder="MARCA" required>
+                <input type="text" name="herramienta" placeholder="HERRAMIENTA" required>
+                <input type="number" name="precio" placeholder="PRECIO ($)" step="0.01" required>
+                <input type="number" name="stock" placeholder="CANTIDAD" required>
+                <input type="date" name="fecha" required>
+                <select name="estado" required>
+                    <option value="NUEVO">NUEVO</option>
+                    <option value="USADO">USADO</option>
+                </select>
+            </div>
+            <button type="submit">CARGAR EN INVENTARIO</button>
+            <div id="feedback" class="feedback-msg"></div>
+        </form>
+
+        <ul id="inventoryList" class="console-list"></ul>
+    </div>
+    <script src="script.js"></script>
+</body>
+</html>

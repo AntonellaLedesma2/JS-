@@ -1,0 +1,15 @@
+{
+  "name": "human-data-storage-persistence",
+  "version": "1.0.0",
+  "description": "Proyecto 3: Almacén de personas con LocalStorage y validaciones avanzadas",
+  "main": "server.js",
+  "scripts": {
+    "start": "node server.js"
+  },
+  "keywords": ["storage", "persistence", "localstorage", "express", "tech-ui"],
+  "author": "Gemini Lab",
+  "license": "ISC",
+  "dependencies": {
+    "express": "^4.18.2"
+  }
+}

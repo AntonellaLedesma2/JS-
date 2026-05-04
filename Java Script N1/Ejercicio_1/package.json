@@ -1,0 +1,15 @@
+{
+  "name": "js-reading-methods-lab",
+  "version": "1.0.0",
+  "description": "Proyecto 1: Laboratorio de métodos de lectura JS y diseño responsive",
+  "main": "server.js",
+  "scripts": {
+    "start": "node server.js"
+  },
+  "keywords": ["responsive", "formdata", "elements", "queryselector"],
+  "author": "Gemini Lab",
+  "license": "ISC",
+  "dependencies": {
+    "express": "^4.18.2"
+  }
+}

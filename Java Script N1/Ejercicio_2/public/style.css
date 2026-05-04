@@ -1,0 +1,92 @@
+:root {
+    --neon-cyan: #00f2ea;
+    --neon-purple: #ff00ff;
+    --bg-dark: #050505;
+}
+
+body {
+    background: var(--bg-dark);
+    color: white;
+    font-family: 'Segoe UI', sans-serif;
+    margin: 0;
+}
+
+.background-grid {
+    position: fixed;
+    top: 0; left: 0; width: 100%; height: 100%;
+    background-image: linear-gradient(to right, #111 1px, transparent 1px),
+                      linear-gradient(to bottom, #111 1px, transparent 1px);
+    background-size: 30px 30px;
+    z-index: -1;
+}
+
+.container {
+    width: 95%;
+    max-width: 900px;
+    margin: 0 auto;
+    padding: 20px 0;
+}
+
+/* Títulos adaptativos */
+.main-title { font-size: clamp(2rem, 8vw, 4rem); text-transform: uppercase; margin: 0; text-align: center; }
+.gradient-title { 
+    font-size: clamp(2.5rem, 10vw, 4.5rem); 
+    background: linear-gradient(90deg, var(--neon-cyan), var(--neon-purple));
+    -webkit-background-clip: text;
+    background-clip: text;
+    -webkit-text-fill-color: transparent;
+    text-align: center;
+    margin-top: -10px;
+}
+
+/* Grilla de 8 campos: 2 columnas en PC, 1 en móvil */
+.input-grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 15px;
+    margin-bottom: 20px;
+}
+
+@media (max-width: 650px) {
+    .input-grid {
+        grid-template-columns: 1fr; /* Cambia a una sola columna */
+    }
+    .stats {
+        flex-direction: column;
+        gap: 20px;
+        align-items: center;
+    }
+}
+
+/* Estilos de los inputs */
+input, select {
+    background: #000;
+    border: 1px solid #222;
+    color: var(--neon-cyan);
+    padding: 12px;
+    font-family: monospace;
+    outline: none;
+    width: 100%;
+    box-sizing: border-box;
+}
+
+.tech-card {
+    background: #0a0a0a;
+    border: 1px solid #1a1a1a;
+    padding: 25px;
+}
+
+button {
+    width: 100%;
+    background: transparent;
+    border: 1px solid var(--neon-cyan);
+    color: var(--neon-cyan);
+    padding: 15px;
+    font-weight: bold;
+    cursor: pointer;
+    text-transform: uppercase;
+}
+
+button:hover { background: var(--neon-cyan); color: black; }
+
+.feedback-msg { text-align: center; margin-top: 10px; font-size: 0.8rem; font-family: monospace; }

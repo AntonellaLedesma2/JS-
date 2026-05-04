@@ -1,0 +1,101 @@
+:root {
+    --neon-cyan: #00f2ea;
+    --neon-purple: #ff00ff;
+    --bg-dark: #050505;
+}
+
+body {
+    background: var(--bg-dark);
+    color: white;
+    font-family: 'Segoe UI', sans-serif;
+    margin: 0;
+}
+
+.background-grid {
+    position: fixed;
+    top: 0; left: 0; width: 100%; height: 100%;
+    background-image: linear-gradient(to right, #111 1px, transparent 1px),
+                      linear-gradient(to bottom, #111 1px, transparent 1px);
+    background-size: 40px 40px;
+    z-index: -1;
+}
+
+.container {
+    width: 90%;
+    max-width: 800px;
+    margin: 0 auto;
+    padding: 40px 0;
+}
+
+.gradient-title {
+    font-size: clamp(2.5rem, 10vw, 4.5rem);
+    background: linear-gradient(90deg, var(--neon-cyan), var(--neon-purple));
+    -webkit-background-clip: text;
+    background-clip: text;
+    -webkit-text-fill-color: transparent;
+    font-weight: 800;
+    text-transform: uppercase;
+    text-align: center;
+}
+
+.main-title { font-size: clamp(2rem, 8vw, 3.5rem); text-transform: uppercase; margin: 0; text-align: center; }
+
+/* Grid Adaptativo */
+.input-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 15px;
+    margin-bottom: 20px;
+}
+
+.full-width { grid-column: span 2; }
+
+@media (max-width: 600px) {
+    .input-grid { grid-template-columns: 1fr; }
+    .full-width { grid-column: span 1; }
+    .stats { flex-direction: column; gap: 20px; align-items: center; }
+}
+
+.stats { display: flex; justify-content: center; gap: 60px; margin-bottom: 30px; }
+.stat-item span { display: block; font-size: 2.5rem; font-weight: bold; text-align: center; }
+.stat-item small { color: #555; letter-spacing: 2px; font-size: 0.7rem; font-weight: bold; }
+
+input, select {
+    background: #000;
+    border: 1px solid #222;
+    color: var(--neon-cyan);
+    padding: 15px;
+    font-family: monospace;
+    outline: none;
+    width: 100%;
+    box-sizing: border-box;
+}
+
+input:focus { border-color: var(--neon-purple); }
+
+.tech-card {
+    background: #0a0a0a;
+    border: 1px solid #1a1a1a;
+    padding: 30px;
+}
+
+button {
+    width: 100%;
+    background: transparent;
+    border: 1px solid var(--neon-cyan);
+    color: var(--neon-cyan);
+    padding: 15px;
+    font-weight: bold;
+    cursor: pointer;
+    text-transform: uppercase;
+    transition: 0.3s;
+}
+
+button:hover { background: var(--neon-cyan); color: #000; }
+
+.console-list { list-style: none; padding: 0; margin-top: 30px; }
+.console-list li {
+    font-family: monospace;
+    border-bottom: 1px solid #111;
+    padding: 12px;
+}

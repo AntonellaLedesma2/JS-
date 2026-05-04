@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Ejercicio 1</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="background-grid"></div>
+    <div class="container">
+        <header>
+            <h1 class="main-title">Registro</h1>
+            <h1 class="gradient-title">Personal</h1>
+        </header>
+
+        <div class="stats">
+            <div class="stat-item"><span id="readCount">0</span><small>ENTRADAS</small></div>
+            <div class="stat-item"><span id="methodUsed">---</span><small>LOG_METHOD</small></div>
+        </div>
+
+        <form id="jsForm" class="tech-card">
+            <div class="form-header">COMPLETAR</div>
+            
+            <div class="input-grid">
+                <input type="text" id="userName" name="userName" placeholder="NOMBRE" required>
+                <input type="text" id="userLastName" name="userLastName" placeholder="APELLIDO" required>
+                <input type="email" id="userMail" name="userMail" placeholder="CORREO ELECTRÓNICO" required class="full-width">
+                <input type="text" id="userBio" name="userBio" placeholder="OCUPACIÓN / HOBBY" class="full-width">
+                
+                <select id="readMethod" class="full-width">
+                    <option value="FORMDATA">MÉTODO: FORM DATA (OBJETO)</option>
+                    <option value="ELEMENTS">MÉTODO: ELEMENTS (PROPIEDAD)</option>
+                    <option value="QUERY">MÉTODO: QUERY SELECTOR (ID)</option>
+                </select>
+            </div>
+
+            <button type="submit">GUARDAR REGISTRO</button>
+        </form>
+
+        <ul id="logList" class="console-list"></ul>
+    </div>
+    <script src="script.js"></script>
+</body>
+</html>

@@ -1,0 +1,69 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Ejercicio3 </title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="background-grid"></div>
+    <div class="container">
+        <header>
+            <h1 class="main-title">Registro</h1>
+            <h1 class="gradient-title">Universal</h1>
+        </header>
+
+        <div class="stats">
+            <div class="stat-item"><span id="count">0</span><small>REGISTROS</small></div>
+            <div class="stat-item"><span id="lastDoc">---</span><small>ÚLTIMO ID</small></div>
+        </div>
+
+        <form id="personForm" class="tech-card">
+            <div class="form-header">COMPLETAR</div>
+            
+            <div class="input-grid">
+                <input type="text" name="nombre" placeholder="NOMBRE" required>
+                <input type="text" name="apellido" placeholder="APELLIDO" required>
+                <input type="number" name="edad" placeholder="EDAD" required>
+                <input type="date" name="nacimiento" title="NACIMIENTO" required>
+                
+                <select name="sexo" required>
+                    <option value="" disabled selected>SEXO</option>
+                    <option value="MASCULINO">MASCULINO</option>
+                    <option value="FEMENINO">FEMENINO</option>
+                </select>
+
+                <input type="text" name="documento" placeholder="DOCUMENTO (ID)" required>
+                
+                <select name="estadoCivil" required>
+                    <option value="" disabled selected>ESTADO CIVIL</option>
+                    <option value="SOLTERO/A">SOLTERO/A</option>
+                    <option value="CASADO/A">CASADO/A</option>
+                </select>
+
+                <input type="text" name="nacionalidad" placeholder="NACIONALIDAD" required>
+                <input type="tel" name="telefono" placeholder="TELÉFONO" required>
+                <input type="email" name="mail" placeholder="E-MAIL" required>
+
+                <select name="tieneHijos" id="tieneHijos" class="full-width">
+                    <option value="NO">¿TIENE HIJOS? NO</option>
+                    <option value="SI">¿TIENE HIJOS? SI</option>
+                </select>
+
+                <div id="hijosContainer" class="full-width" style="display: none;">
+                    <input type="number" name="cantidadHijos" placeholder="CANTIDAD DE HIJOS" min="1">
+                </div>
+            </div>
+
+            <button type="submit">Enviar</button>
+            <div id="feedback" class="feedback-msg"></div>
+        </form>
+
+        <section class="list-section">
+            <ul id="personaList" class="console-list"></ul>
+        </section>
+    </div>
+    <script src="script.js"></script>
+</body>
+</html>
