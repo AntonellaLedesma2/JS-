@@ -1,0 +1,117 @@
+<!DOCTYPE html>
+<html lang="es" data-theme="dark">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Ejercicio 2</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="background-grid"></div>
+
+    <button class="theme-toggle" id="themeToggle" aria-label="Cambiar tema">
+        <span class="theme-icon">☀️</span>
+    </button>
+
+    <div class="container">
+        <header>
+            <h1 class="main-title">Inventario</h1>
+            <h1 class="gradient-title">Deportivo</h1>
+            <p class="subtitle">Carga dinámica de productos con 8 campos, vista previa en tiempo real y guardado en un array usando distintos métodos.</p>
+        </header>
+
+        <div class="stats">
+            <div class="stat-item"><span id="itemCount">0</span><small>ITEMS</small></div>
+            <div class="stat-item"><span id="totalVal">$0</span><small>VALOR_TOTAL</small></div>
+            <div class="stat-item"><span class="rt-text" id="status">IDLE</span><small>SISTEMA</small></div>
+            <div class="stat-item"><span id="storageMethod">---</span><small>MÉTODO ARRAY</small></div>
+        </div>
+
+        <div class="content-layout">
+            <form id="inventoryForm" class="tech-card" novalidate>
+                <div class="form-header">Completar inventario</div>
+
+                <div class="input-grid">
+                    <div class="field-group">
+                        <label for="producto">Producto</label>
+                        <input type="text" id="producto" name="producto" placeholder="Producto" required>
+                        <small class="field-error" data-error-for="producto"></small>
+                    </div>
+
+                    <div class="field-group">
+                        <label for="deporte">Deporte</label>
+                        <select id="deporte" name="deporte" required>
+                            <option value="">Seleccionar</option>
+                            <option value="FUTBOL">FÚTBOL</option>
+                            <option value="TENIS">TENIS</option>
+                            <option value="FITNESS">FITNESS</option>
+                        </select>
+                        <small class="field-error" data-error-for="deporte"></small>
+                    </div>
+
+                    <div class="field-group">
+                        <label for="marca">Marca</label>
+                        <input type="text" id="marca" name="marca" placeholder="Marca" required>
+                        <small class="field-error" data-error-for="marca"></small>
+                    </div>
+
+                    <div class="field-group">
+                        <label for="herramienta">Herramienta</label>
+                        <input type="text" id="herramienta" name="herramienta" placeholder="Herramienta" required>
+                        <small class="field-error" data-error-for="herramienta"></small>
+                    </div>
+
+                    <div class="field-group">
+                        <label for="precio">Precio</label>
+                        <input type="number" id="precio" name="precio" placeholder="Precio ($)" step="0.01" required>
+                        <small class="field-error" data-error-for="precio"></small>
+                    </div>
+
+                    <div class="field-group">
+                        <label for="stock">Cantidad</label>
+                        <input type="number" id="stock" name="stock" placeholder="Cantidad" required>
+                        <small class="field-error" data-error-for="stock"></small>
+                    </div>
+
+                    <div class="field-group">
+                        <label for="fecha">Fecha</label>
+                        <input type="date" id="fecha" name="fecha" required>
+                        <small class="field-error" data-error-for="fecha"></small>
+                    </div>
+
+                    <div class="field-group">
+                        <label for="estado">Estado</label>
+                        <select id="estado" name="estado" required>
+                            <option value="">Seleccionar</option>
+                            <option value="NUEVO">NUEVO</option>
+                            <option value="USADO">USADO</option>
+                        </select>
+                        <small class="field-error" data-error-for="estado"></small>
+                    </div>
+                </div>
+
+                <button type="submit">Cargar en inventario</button>
+                <div id="feedback" class="feedback-msg" aria-live="polite"></div>
+            </form>
+
+            <aside class="side-panel">
+                <section class="tech-card side-card">
+                    <div class="panel-title">Vista previa</div>
+                    <p id="previewHint" class="panel-hint">Los datos del producto se muestran al lado del formulario sin recargar la página.</p>
+                    <ul id="previewList" class="preview-list"></ul>
+                </section>
+
+                <section class="tech-card side-card">
+                    <div class="panel-title">Inventario cargado</div>
+                    <p class="panel-hint">Los productos se guardan en un array alternando distintos métodos de inserción.</p>
+                    <ul id="inventoryList" class="console-list"></ul>
+                </section>
+            </aside>
+        </div>
+    </div>
+
+    <button class="scroll-top" id="scrollTop" aria-label="Volver al inicio">↑</button>
+
+    <script src="script.js"></script>
+</body>
+</html>

@@ -1,0 +1,20 @@
+{
+  "name": "sistema-inventario-deportivo",
+  "version": "1.0.0",
+  "description": "Proyecto 2: Gestión de inventario con 8 campos y validación dinámica",
+  "main": "server.js",
+  "scripts": {
+    "start": "node server.js"
+  },
+  "keywords": [
+    "js",
+    "dom",
+    "inventario",
+    "express"
+  ],
+  "author": "Gemini Lab",
+  "license": "ISC",
+  "dependencies": {
+    "express": "^4.22.1"
+  }
+}

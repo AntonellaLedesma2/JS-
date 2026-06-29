@@ -1,0 +1,92 @@
+<!DOCTYPE html>
+<html lang="es" data-theme="dark">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Ejercicio 1</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="background-grid"></div>
+
+    <button class="theme-toggle" id="themeToggle" aria-label="Cambiar tema">
+        <span class="theme-icon">☀️</span>
+    </button>
+
+    <div class="container">
+        <header>
+            <h1 class="main-title">Registro</h1>
+            <h1 class="gradient-title">Personal</h1>
+            <p class="subtitle">Carga dinámica de usuarios sin recargar la página, mostrando las 3 formas de lectura de formularios en JavaScript.</p>
+        </header>
+
+        <div class="stats">
+            <div class="stat-item"><span id="readCount">0</span><small>ENTRADAS</small></div>
+            <div class="stat-item"><span id="methodUsed">---</span><small>LOG_METHOD</small></div>
+            <div class="stat-item"><span id="lastUser">---</span><small>ÚLTIMO USUARIO</small></div>
+        </div>
+
+        <div class="content-layout">
+            <form id="jsForm" class="tech-card" novalidate>
+                <div class="form-header">Completar formulario</div>
+                
+                <div class="input-grid">
+                    <div class="field-group">
+                        <label for="userName">Nombre</label>
+                        <input type="text" id="userName" name="userName" placeholder="Nombre" required>
+                        <small class="field-error" data-error-for="userName"></small>
+                    </div>
+
+                    <div class="field-group">
+                        <label for="userLastName">Apellido</label>
+                        <input type="text" id="userLastName" name="userLastName" placeholder="Apellido" required>
+                        <small class="field-error" data-error-for="userLastName"></small>
+                    </div>
+
+                    <div class="field-group full-width">
+                        <label for="userMail">Correo electrónico</label>
+                        <input type="email" id="userMail" name="userMail" placeholder="Correo electrónico" required>
+                        <small class="field-error" data-error-for="userMail"></small>
+                    </div>
+
+                    <div class="field-group full-width">
+                        <label for="userBio">Ocupación / hobby</label>
+                        <input type="text" id="userBio" name="userBio" placeholder="Ocupación / hobby">
+                        <small class="field-error" data-error-for="userBio"></small>
+                    </div>
+                    
+                    <div class="field-group full-width">
+                        <label for="readMethod">Método de lectura</label>
+                        <select id="readMethod" class="full-width">
+                            <option value="FORMDATA">FORMDATA</option>
+                            <option value="ELEMENTS">ELEMENTS</option>
+                            <option value="QUERY">QUERY SELECTOR</option>
+                        </select>
+                    </div>
+                </div>
+
+                <button type="submit">Guardar registro</button>
+                <div id="feedback" class="feedback-msg" aria-live="polite"></div>
+            </form>
+
+            <aside class="side-panel">
+                <section class="tech-card side-card">
+                    <div class="panel-title">Vista previa</div>
+                    <p id="previewHint" class="panel-hint">Los datos escritos se muestran al instante para demostrar que la página es dinámica.</p>
+                    <ul id="previewList" class="preview-list"></ul>
+                </section>
+
+                <section class="tech-card side-card">
+                    <div class="panel-title">Usuarios cargados</div>
+                    <p class="panel-hint">Se agrega un usuario nuevo sin recargar el sitio y se informa el método de lectura utilizado.</p>
+                    <ul id="logList" class="console-list"></ul>
+                </section>
+            </aside>
+        </div>
+    </div>
+
+    <button class="scroll-top" id="scrollTop" aria-label="Volver al inicio">↑</button>
+
+    <script src="script.js"></script>
+</body>
+</html>

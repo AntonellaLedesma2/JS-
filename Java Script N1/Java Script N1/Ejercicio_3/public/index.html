@@ -1,0 +1,143 @@
+<!DOCTYPE html>
+<html lang="es" data-theme="dark">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Ejercicio 3</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="background-grid"></div>
+
+    <button class="theme-toggle" id="themeToggle" aria-label="Cambiar tema">
+        <span class="theme-icon">☀️</span>
+    </button>
+
+    <div class="container">
+        <header>
+            <h1 class="main-title">Registro de personas</h1>
+            <p class="subtitle">Alta dinámica con validaciones en JavaScript, vista previa en tiempo real y guardado en <code>localStorage</code>.</p>
+        </header>
+
+        <div class="stats">
+            <div class="stat-item"><span id="count">0</span><small>REGISTROS</small></div>
+            <div class="stat-item"><span id="lastDoc">---</span><small>ÚLTIMO ID</small></div>
+            <div class="stat-item"><span id="lastName">---</span><small>ÚLTIMO NOMBRE</small></div>
+        </div>
+
+        <div class="content-layout">
+            <form id="personForm" class="tech-card form-panel" novalidate>
+                <div class="form-header">Completar formulario</div>
+                
+                <div class="input-grid">
+                    <div class="field-group">
+                        <label for="nombre">Nombre</label>
+                        <input type="text" id="nombre" name="nombre" placeholder="Nombre" required>
+                        <small class="field-error" data-error-for="nombre"></small>
+                    </div>
+
+                    <div class="field-group">
+                        <label for="apellido">Apellido</label>
+                        <input type="text" id="apellido" name="apellido" placeholder="Apellido" required>
+                        <small class="field-error" data-error-for="apellido"></small>
+                    </div>
+
+                    <div class="field-group">
+                        <label for="edad">Edad</label>
+                        <input type="number" id="edad" name="edad" placeholder="Edad" min="0" max="120" required>
+                        <small class="field-error" data-error-for="edad"></small>
+                    </div>
+
+                    <div class="field-group">
+                        <label for="nacimiento">Fecha de nacimiento</label>
+                        <input type="date" id="nacimiento" name="nacimiento" required>
+                        <small class="field-error" data-error-for="nacimiento"></small>
+                    </div>
+                    
+                    <div class="field-group">
+                        <label for="sexo">Sexo</label>
+                        <select id="sexo" name="sexo" required>
+                            <option value="">Seleccionar</option>
+                            <option value="MASCULINO">MASCULINO</option>
+                            <option value="FEMENINO">FEMENINO</option>
+                        </select>
+                        <small class="field-error" data-error-for="sexo"></small>
+                    </div>
+
+                    <div class="field-group">
+                        <label for="documento">Documento</label>
+                        <input type="text" id="documento" name="documento" placeholder="Documento" required>
+                        <small class="field-error" data-error-for="documento"></small>
+                    </div>
+                    
+                    <div class="field-group">
+                        <label for="estadoCivil">Estado civil</label>
+                        <select id="estadoCivil" name="estadoCivil" required>
+                            <option value="">Seleccionar</option>
+                            <option value="SOLTERO/A">SOLTERO/A</option>
+                            <option value="CASADO/A">CASADO/A</option>
+                            <option value="DIVORCIADO/A">DIVORCIADO/A</option>
+                            <option value="VIUDO/A">VIUDO/A</option>
+                        </select>
+                        <small class="field-error" data-error-for="estadoCivil"></small>
+                    </div>
+
+                    <div class="field-group">
+                        <label for="nacionalidad">Nacionalidad</label>
+                        <input type="text" id="nacionalidad" name="nacionalidad" placeholder="Nacionalidad" required>
+                        <small class="field-error" data-error-for="nacionalidad"></small>
+                    </div>
+
+                    <div class="field-group">
+                        <label for="telefono">Teléfono</label>
+                        <input type="tel" id="telefono" name="telefono" placeholder="Teléfono" required>
+                        <small class="field-error" data-error-for="telefono"></small>
+                    </div>
+
+                    <div class="field-group">
+                        <label for="mail">Mail</label>
+                        <input type="email" id="mail" name="mail" placeholder="Mail" required>
+                        <small class="field-error" data-error-for="mail"></small>
+                    </div>
+
+                    <div class="field-group full-width">
+                        <label for="tieneHijos">¿Tiene hijos?</label>
+                        <select name="tieneHijos" id="tieneHijos">
+                            <option value="NO">NO</option>
+                            <option value="SI">SI</option>
+                        </select>
+                        <small class="field-error" data-error-for="tieneHijos"></small>
+                    </div>
+
+                    <div id="hijosContainer" class="field-group full-width hidden">
+                        <label for="cantidadHijos">Cantidad de hijos</label>
+                        <input type="number" id="cantidadHijos" name="cantidadHijos" placeholder="Cantidad de hijos" min="1">
+                        <small class="field-error" data-error-for="cantidadHijos"></small>
+                    </div>
+                </div>
+
+                <button type="submit">Guardar persona</button>
+                <div id="feedback" class="feedback-msg" aria-live="polite"></div>
+            </form>
+
+            <aside class="side-panel">
+                <section class="tech-card side-card">
+                    <div class="panel-title">Vista previa</div>
+                    <p id="previewHint" class="panel-hint">Los datos que escribas en el formulario se muestran acá sin recargar la página.</p>
+                    <ul id="previewList" class="preview-list"></ul>
+                </section>
+
+                <section class="tech-card side-card">
+                    <div class="panel-title">Personas guardadas</div>
+                    <p class="panel-hint">Listado dinámico de nombres completos almacenados en <code>localStorage</code>.</p>
+                    <ul id="personaList" class="console-list"></ul>
+                </section>
+            </aside>
+        </div>
+    </div>
+
+    <button class="scroll-top" id="scrollTop" aria-label="Volver al inicio">↑</button>
+
+    <script src="script.js"></script>
+</body>
+</html>
